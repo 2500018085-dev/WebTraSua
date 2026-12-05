@@ -1,0 +1,40 @@
+﻿@model List<WebTraSua.Models.GioHang>
+@using WebTraSua.Helpers
+@{ ViewBag.Title = "Giỏ hàng"; }
+<h2>Giỏ hàng</h2>
+@if (TempData["Loi"] != null)
+{
+    <p class="loi">@TempData["Loi"]</p>
+}
+@if (Model.Count == 0)
+{
+    <p style="font-size: 19px;">Giỏ hàng đang trống.</p>
+}
+else
+{
+    <table>
+        <tr><th>Sản phẩm</th><th>Giá tiền</th><th>Số lượng</th><th>Thành tiền</th><th></th></tr>
+        @foreach (var g in Model)
+        {
+            <tr>
+                <td>@g.SanPham.TenSanPham</td>
+                <td>@Fmt.Tien(g.SanPham.Gia)</td>
+                <td>@g.SoLuong</td>
+                <td>@Fmt.Tien(g.SoLuong * g.SanPham.Gia)</td>
+                <td>
+                    @using (Html.BeginForm("Xoa", "GioHang", FormMethod.Post))
+                    {
+                        <input type="hidden" name="maGioHang" value="@g.MaGioHang" />
+                        <input type="submit" class="btn btn-light" value="Gỡ bỏ" />
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+    <p class="tong"><b>Tổng tiền: @Fmt.Tien((decimal)ViewBag.TongTien)</b></p>
+    using (Html.BeginForm("ThanhToan", "GioHang", FormMethod.Post))
+    {
+        <input type="submit" class="btn" value="Thanh toán" />
+    }
+}
+<p style="font-size: 20px;"><a class="hover-zoom" href="@Url.Action("Index", "SanPham")">&larr; Tiếp tục chọn sản phẩm</a></p>

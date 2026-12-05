@@ -1,0 +1,16 @@
+﻿@model WebTraSua.Models.SanPham
+@using WebTraSua.Helpers
+@{ ViewBag.Title = Model.TenSanPham; }
+<div class="chitiet">
+    <h2>@Model.TenSanPham</h2>
+    <p><b>Giá tiền:</b> <span class="gia">@Fmt.Tien(Model.Gia)</span></p>
+    <p><b>Mô tả chi tiết:</b> @Model.MoTa</p>
+
+    @using (Html.BeginForm("Them", "GioHang", FormMethod.Post))
+    {
+        <input type="hidden" name="maSanPham" value="@Model.MaSanPham" />
+        <input type="submit" class="btn" value="Cho vào giỏ hàng" />
+    }
+    <a href="@Url.Action("Index", "GioHang")" class="btn btn-light">Xem giỏ hàng</a>
+</div>
+<p style="font-size: 20px;"><a class="hover-zoom" href="@Url.Action("Index", "SanPham")">&larr; Quay lại danh sách</a>

@@ -1,0 +1,23 @@
+﻿@{ ViewBag.Title = "Đăng ký"; }
+<div class="box">
+    <h2>Đăng ký tài khoản</h2>
+    @if (ViewBag.Loi != null)
+    {
+        <p class="loi">@ViewBag.Loi</p>
+    }
+    @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+    {
+        <label>Tên đăng nhập</label>
+        <input type="text" name="tenDangNhap" value="@ViewBag.TenDangNhap" required />
+        <label>Họ tên</label>
+        <input type="text" name="hoTen" value="@ViewBag.HoTen" required />
+        <label>Email (không bắt buộc)</label>
+        <input type="email" name="email" value="@ViewBag.Email" />
+        <label>Mật khẩu (từ 6 ký tự)</label>
+        <input type="password" name="matKhau" required />
+        <label>Nhập lại mật khẩu</label>
+        <input type="password" name="xacNhanMatKhau" required />
+        <input type="submit" class="btn" value="Đăng ký" />
+    }
+    <p class="link">Đã có tài khoản? <a href="@Url.Action("Login", "Account")">Đăng nhập</a></p>
+</div>

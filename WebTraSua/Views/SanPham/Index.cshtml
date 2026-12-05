@@ -1,0 +1,36 @@
+﻿@model List<WebTraSua.Models.SanPham>
+@using WebTraSua.Helpers
+@{ ViewBag.Title = "Danh sách sản phẩm"; }
+
+<div class="thanh-tim">
+    <input type="text" id="timMon" class="tim-mon" placeholder="🔍 Tìm món..." autocomplete="off" />
+    <p id="khongThay" class="khong-thay" style="display:none">Không tìm thấy món phù hợp.</p>
+</div>
+
+<div class="gioithieu">
+    <h1>Trà Sữa TH </h1>
+    <p class="phu"> Thưởng vị trà – nâng tầm cảm xúc, vị ngon lành mạnh</p>
+    <p class="chao">Ghé TH ngay, trà sữa ngon đang chờ bạn "chốt đơn"!</p>
+</div>
+
+<button type="button" id="nutThucDon" class="thanh-menu" aria-expanded="false" aria-controls="khungThucDon">
+    <span>THỰC ĐƠN</span>
+    <span class="mui-ten">&#9660;</span>
+</button>
+
+<div id="khungThucDon" class="khung-thuc-don">
+    <p><a href="@Url.Action("Index", "GioHang")"><button type="button" class="btn">Xem giỏ hàng</button></a></p>
+
+    <table id="bangMon">
+        <tr><th>Tên sản phẩm</th><th>Giá tiền</th><th></th></tr>
+        @foreach (var sp in Model)
+        {
+            <tr>
+                <td>@sp.TenSanPham</td>
+                <td>@Fmt.Tien(sp.Gia)</td>
+                <td><a href="@Url.Action("Details", "SanPham", new { id = sp.MaSanPham })">Chi tiết</a></td>
+            </tr>
+        }
+    </table>
+</div>
+<script src="~/Scripts/thucdon.js"></script>

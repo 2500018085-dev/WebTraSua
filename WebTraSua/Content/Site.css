@@ -1,0 +1,603 @@
+﻿* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f7f3ef; color: #2b2b2b; }
+a { color: #c2185b; }
+
+/* ===== Thanh menu đen ===== */
+.topbar { background: #000; padding: 0 32px; display: flex; align-items: center;
+          justify-content: space-between; flex-wrap: wrap; min-height: 76px; }
+.brand { color: #e0457b; font-size: 26px; font-weight: 800; letter-spacing: 2px; text-decoration: none; }
+.brand small { display: block; font-size: 11px; letter-spacing: 4px; color: #fff; font-weight: 400; }
+.topbar nav { display: flex; align-items: center; flex-wrap: wrap; }
+.topbar nav a, .topbar nav span { color: #fff; text-decoration: none; text-transform: uppercase;
+          font-weight: 700; font-size: 14px; letter-spacing: 1px; margin-left: 28px; padding: 6px 0; }
+.topbar nav a:hover, .topbar nav a.active { color: #e0457b; }
+.topbar nav span { color: #bbb; font-weight: 400; text-transform: none; }
+
+/* ===== Banner ===== */
+.hero { position: relative; height: 430px; overflow: hidden; }
+.slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+         padding: 0 12%; color: #fff; opacity: 0; transition: opacity .8s ease; }
+.slide.active { opacity: 1; }
+.slide h1 { font-size: 56px; margin: 0 0 10px; text-shadow: 0 3px 10px rgba(0,0,0,.25); }
+.slide p { font-size: 22px; margin: 0 0 22px; max-width: 560px; }
+.slide .cta { display: inline-block; width: fit-content; background: #fff; color: #c2185b; font-weight: 700;
+              padding: 10px 26px; border-radius: 30px; text-decoration: none; }
+.slide .cup { position: absolute; right: 12%; top: 50%; transform: translateY(-50%); font-size: 190px; opacity: .9; }
+.s1 { background: linear-gradient(120deg, #ff9a8b, #ff6a88 60%, #ff99ac); }
+.s2 { background: linear-gradient(120deg, #1b4332, #52b788); }
+.s3 { background: linear-gradient(120deg, #5c3d2e, #c08552); }
+.arrow { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: none;
+         color: #fff; font-size: 42px; cursor: pointer; padding: 0 18px; z-index: 5; }
+.arrow:hover { color: #000; }
+.prev { left: 6px; } .next { right: 6px; }
+
+/* ===== Nội dung ===== */
+.container { max-width: 1100px; margin: 28px auto; padding: 0 16px; }
+h2 { margin: 0 0 14px; color: #222; }
+
+/* ===== Lọc loại ===== */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+.tabs a { padding: 8px 18px; border-radius: 30px; background: #fff; border: 1px solid #ddd;
+          color: #333; text-decoration: none; font-weight: 600; font-size: 14px; }
+.tabs a.active, .tabs a:hover { background: #c2185b; border-color: #c2185b; color: #fff; }
+
+/* ===== Thẻ sản phẩm ===== */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
+.card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+        display: flex; flex-direction: column; }
+.thumb { height: 170px; background-size: cover; background-position: center; display: flex;
+         align-items: center; justify-content: center; font-size: 70px;
+         background-color: #f3d9e3; }
+.card .info { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+.card .name { font-weight: 700; font-size: 16px; margin-bottom: 6px; min-height: 40px; }
+.gia { color: #c2185b; font-weight: 800; font-size: 17px; }
+.card .actions { margin-top: auto; padding-top: 12px; display: flex; gap: 8px; }
+
+/* ===== Nút ===== */
+.btn { background: #c2185b; color: #fff; border: none; padding: 8px 16px; border-radius: 30px;
+       cursor: pointer; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; }
+.btn:hover { background: #8e0e42; }
+.btn-light { background: #fff; color: #c2185b; border: 1px solid #c2185b; }
+.btn-light:hover { background: #fde4ee; }
+form { display: inline; }
+
+/* ===== Bảng (giỏ hàng, hóa đơn) ===== */
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; margin: 12px 0; }
+th, td { border-bottom: 1px solid #eee; padding: 10px 14px; text-align: left; }
+th { background: #000; color: #fff; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; }
+.tong { font-size: 20px; margin: 14px 0; }
+
+/* ===== Form đăng nhập/đăng ký ===== */
+.box { max-width: 400px; margin: 30px auto; background: #fff; border-radius: 12px; padding: 28px;
+       box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+.box form { display: block; }
+.box label { display: block; margin: 12px 0 4px; font-weight: 600; }
+.box input[type=text], .box input[type=password], .box input[type=email] {
+       width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+.box .btn { margin-top: 18px; width: 100%; padding: 11px; }
+.box p.link { text-align: center; margin: 16px 0 0; }
+
+/* ===== Chi tiết / thông báo ===== */
+.chitiet { display: flex; gap: 28px; flex-wrap: wrap; background: #fff; border-radius: 12px;
+           padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.chitiet .thumb { width: 300px; height: 300px; border-radius: 12px; flex-shrink: 0; font-size: 120px; }
+.chitiet .noidung { flex: 1; min-width: 240px; }
+.loi { color: #b00020; font-weight: 700; }
+
+footer { text-align: center; color: #888; padding: 30px 0; font-size: 13px; }
+.infobar { background: #c2185b; color: #fff; font-size: 13px; padding: 7px 32px; display: flex;
+           flex-wrap: wrap; gap: 6px 26px; justify-content: center; align-items: center; }
+.infobar span { white-space: nowrap; }
+.infobar a { color: #fff; text-decoration: none; }
+.infobar a:hover { text-decoration: underline; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none;
+            align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+.modal-bg.open { display: flex; }
+.modal { background: #fff; border-radius: 14px; width: 100%; max-width: 440px; padding: 26px;
+         position: relative; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.modal h3 { margin: 0 0 12px; color: #c2185b; font-size: 22px; }
+.modal .x { position: absolute; top: 10px; right: 14px; background: none; border: none;
+            font-size: 30px; cursor: pointer; color: #666; line-height: 1; }
+.modal .x:hover { color: #c2185b; }
+.modal .dong { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eee; }
+.modal .dong:last-child { border-bottom: none; }
+.modal .icon { font-size: 22px; width: 32px; text-align: center; }
+.modal .nhan { font-weight: 700; color: #c2185b; font-size: 13px; text-transform: uppercase; }
+.modal a { color: #333; }
+.topbar nav a {
+    display: inline-block;
+    transition: transform .2s ease, color .2s ease;
+}
+
+    .topbar nav a:hover {
+        transform: scale(1.25);
+    }
+.brand {
+    display: inline-block;
+    transition: transform .2s ease;
+}
+
+    .brand:hover {
+        transform: scale(1.1);
+    }
+.btn,
+.hover-zoom {
+    display: inline-block;
+    transition: transform .2s ease, background .2s ease;
+}
+
+    .btn:hover,
+    .hover-zoom:hover {
+        transform: scale(1.1);
+    }
+/* ===== Chân trang ===== */
+.site-footer {
+    text-align: left;
+    padding: 0;
+    font-size: 14px;
+    color: #fff;
+    margin-top: 40px;
+}
+
+.sf-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.sf-main {
+    background: #111;
+    padding: 36px 0 24px;
+}
+
+.sf-cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px 60px;
+    margin-bottom: 30px;
+}
+
+.sf-col {
+    min-width: 160px;
+}
+
+    .sf-col h4 {
+        margin: 0 0 14px;
+        font-size: 16px;
+        text-transform: uppercase;
+        color: #e0457b;
+    }
+
+    .sf-col a {
+        display: block;
+        color: #fff;
+        text-decoration: none;
+        margin-bottom: 14px;
+    }
+
+        .sf-col a:hover {
+            color: #e0457b;
+        }
+
+/* Hàng dưới cùng: bên trái là liên kết + bản quyền, bên phải là mạng xã hội */
+.sf-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+.sf-links a {
+    color: #bbb;
+    text-decoration: none;
+    padding: 0 12px;
+    border-left: 1px solid #444;
+}
+
+    .sf-links a:first-child {
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .sf-links a:hover {
+        color: #e0457b;
+    }
+
+.sf-copy {
+    color: #888;
+    font-size: 12px;
+    margin: 12px 0 0;
+}
+
+.sf-social {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+    .sf-social a {
+        display: inline-block;
+        transition: transform .2s ease;
+    }
+
+        .sf-social a:hover {
+            transform: scale(1.15);
+        }
+
+    .sf-social .fb {
+        color: #1877f2;
+    }
+
+    .sf-social .tt svg {
+        filter: drop-shadow(-1.5px -1.5px 0 #25f4ee) drop-shadow(1.5px 1.5px 0 #fe2c55);
+    }
+/* ===== Câu hỏi thường gặp ===== */
+.faq details {
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 5px rgba(0,0,0,.08);
+    overflow: hidden;
+}
+
+.faq summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 16px;
+    list-style: none;
+    position: relative;
+    padding-right: 44px;
+}
+
+    .faq summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq summary::after {
+        content: "+";
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 22px;
+        color: #c2185b;
+    }
+
+.faq details[open] summary::after {
+    content: "\2212";
+}
+
+.faq details[open] summary {
+    color: #c2185b;
+    border-bottom: 1px solid #eee;
+}
+
+.faq summary:hover {
+    color: #c2185b;
+}
+
+.faq p {
+    margin: 0;
+    padding: 14px 18px;
+    line-height: 1.6;
+}
+.modal-box {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 440px;
+    padding: 26px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,.35);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+    .modal-box h3 {
+        margin: 0 0 12px;
+        color: #c2185b;
+        font-size: 22px;
+    }
+
+    .modal-box .x {
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        background: none;
+        border: none;
+        font-size: 30px;
+        cursor: pointer;
+        color: #666;
+        line-height: 1;
+    }
+
+        .modal-box .x:hover {
+            color: #c2185b;
+        }
+
+    .modal-box .lh {
+        display: flex;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+        .modal-box .lh:last-child {
+            border-bottom: none;
+        }
+
+    .modal-box .icon {
+        font-size: 22px;
+        width: 32px;
+        text-align: center;
+    }
+
+    .modal-box .nhan {
+        font-weight: 700;
+        color: #c2185b;
+        font-size: 13px;
+        text-transform: uppercase;
+    }
+
+    .modal-box a {
+        color: #333;
+    }
+/* ===== Khung giới thiệu trang chủ ===== */
+.gioithieu {
+    background: linear-gradient(120deg, #7b4b32 0%, #a8704c 55%, #c48a5e 100%);
+    color: #fff;
+    text-align: center;
+    border-radius: 12px;
+    padding: 48px 20px;
+    margin-bottom: 26px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+
+    .gioithieu h1 {
+        margin: 0 0 10px;
+        font-size: 36px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .gioithieu .phu {
+        margin: 0 0 18px;
+        font-size: 16px;
+    }
+
+    .gioithieu .chao {
+        margin: 0;
+        font-size: 16px;
+    }
+.brand img {
+    height: 52px;
+    display: block;
+}
+/* ===== Footer: logo bên trái, ba cột bên phải ===== */
+footer.site-footer {
+    background: #111;
+    color: #fff;
+    text-align: left;
+    padding: 40px 0 0;
+    margin-top: 40px;
+}
+
+.sf-wrap {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 24px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.sf-brand {
+    max-width: 300px;
+}
+
+    .sf-brand svg {
+        display: block;
+    }
+
+    .sf-brand p {
+        color: #bbb;
+        font-size: 14px;
+        margin: 12px 0 0;
+        line-height: 1.5;
+    }
+
+.sf-cols {
+    display: flex;
+    gap: 56px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.sf-col h4 {
+    color: #e8456f;
+    text-transform: uppercase;
+    font-size: 16px;
+    margin: 0 0 16px;
+}
+
+.sf-col a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+    .sf-col a:hover {
+        color: #e8456f;
+    }
+
+.sf-copy {
+    border-top: 1px solid #2a2a2a;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    padding: 16px 0;
+}
+/* ===== Icon mạng xã hội trong footer ===== */
+.sf-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+    .sf-social a {
+        width: 40px;
+        height: 40px;
+        border: 1px solid #444;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        text-decoration: none;
+        transition: background .2s, border-color .2s;
+    }
+
+        .sf-social a:hover {
+            background: #e8456f;
+            border-color: #e8456f;
+        }
+    /* ===== Màu cho icon mạng xã hội ===== */
+    .sf-social a {
+        border: none;
+        color: #fff;
+        width: 42px;
+        height: 42px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.35);
+        transition: transform .2s, box-shadow .2s;
+    }
+
+        .sf-social a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 14px rgba(0,0,0,.5);
+        }
+
+        .sf-social a[aria-label="Facebook"] {
+            background: #1877f2;
+        }
+
+            .sf-social a[aria-label="Facebook"]:hover {
+                background: #0f63d1;
+            }
+
+        .sf-social a[aria-label="Instagram"] {
+            background: linear-gradient(45deg, #feda75 0%, #fa7e1e 28%, #d62976 55%, #962fbf 78%, #4f5bd5 100%);
+        }
+
+            .sf-social a[aria-label="Instagram"]:hover {
+                background: linear-gradient(45deg, #feda75 0%, #fa7e1e 28%, #d62976 55%, #962fbf 78%, #4f5bd5 100%);
+            }
+
+        .sf-social a[aria-label="TikTok"] {
+            background: #000;
+            box-shadow: 2px 2px 0 #ff0050, -2px -2px 0 #00f2ea;
+        }
+
+            .sf-social a[aria-label="TikTok"]:hover {
+                background: #000;
+                box-shadow: 3px 3px 0 #ff0050, -3px -3px 0 #00f2ea;
+            }
+            footer.site-footer {
+                background: #3b2418;
+            }
+            .sf-copy {
+                border-top: 1px solid #5a3a2a;
+                color: #d9c3b3;
+
+            }
+            .sf-brand p {
+                color: #e6d3c4;
+
+            }
+            .sf-social a {
+                box-shadow: 0 2px 8px rgba(0,0,0,.3);
+
+            }
+.tim-mon {
+    width: 100%;
+    max-width: 420px;
+    padding: 11px 16px;
+    margin: 6px 0 14px;
+    border: 1px solid #ccc;
+    border-radius: 30px;
+    font-size: 15px;
+    outline: none;
+}
+
+    .tim-mon:focus {
+        border-color: #c2185b;
+        box-shadow: 0 0 0 3px rgba(194,24,91,.15);
+    }
+
+.khong-thay {
+    color: #b00020;
+    font-weight: 600;
+}
+/* ===== Thanh THỰC ĐƠN bấm để mở ===== */
+.thanh-menu {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 22px;
+    margin: 14px 0;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: left;
+}
+
+    .thanh-menu:hover {
+        background: #222;
+        color: #e0457b;
+    }
+
+    .thanh-menu .mui-ten {
+        font-size: 14px;
+        transition: transform .25s ease;
+    }
+
+    .thanh-menu.mo .mui-ten {
+        transform: rotate(180deg);
+    }
+
+.khung-thuc-don {
+    display: none;
+}
+
+    .khung-thuc-don.mo {
+        display: block;
+    }
+.thanh-tim {
+    text-align: right;
+    margin: 0 0 12px;
+}
+
+    .thanh-tim .tim-mon {
+        width: 240px;
+        max-width: 100%;
+        padding: 7px 14px;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .thanh-tim .khong-thay {
+        margin: 6px 6px 0 0;
+        font-size: 13px; 

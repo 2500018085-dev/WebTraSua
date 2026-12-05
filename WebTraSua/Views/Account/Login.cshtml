@@ -1,0 +1,17 @@
+﻿@{ ViewBag.Title = "Đăng nhập"; }
+<div class="box">
+    <h2>Đăng nhập</h2>
+    @if (ViewBag.Loi != null)
+    {
+        <p class="loi">@ViewBag.Loi</p>
+    }
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+    {
+        <label>Tên đăng nhập</label>
+        <input type="text" name="tenDangNhap" required />
+        <label>Mật khẩu</label>
+        <input type="password" name="matKhau" required />
+        <input type="submit" class="btn" value="Đăng nhập" />
+    }
+    <p class="link">Chưa có tài khoản? <a href="@Url.Action("Register", "Account")">Đăng ký</a></p>
+</div>

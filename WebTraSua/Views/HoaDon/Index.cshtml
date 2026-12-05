@@ -1,0 +1,39 @@
+﻿@model List<WebTraSua.Models.HoaDon>
+@using WebTraSua.Helpers
+@{
+    ViewBag.Title = "Đơn hàng của tôi";
+    var soLy = (Dictionary<int, int>)ViewBag.SoLy;
+}
+<h2>Đơn hàng của tôi</h2>
+
+@if (Model.Count == 0)
+{
+    <p>Bạn chưa có đơn hàng nào.</p>
+    <p><a class="btn" href="@Url.Action("Index", "SanPham")">Đặt món ngay</a></p>
+}
+else
+{
+    <p>Bạn có <b>@Model.Count</b> đơn hàng, tổng đã chi <b class="gia">@Fmt.Tien(Model.Sum(h => h.TongTien))</b>.</p>
+    <table>
+        <tr>
+            <th>Mã hóa đơn</th>
+            <th>Ngày lập</th>
+            <th>Số ly</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th></th>
+        </tr>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td>#@h.MaHoaDon</td>
+                <td>@h.NgayLap.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@(soLy.ContainsKey(h.MaHoaDon) ? soLy[h.MaHoaDon] : 0)</td>
+                <td class="gia">@Fmt.Tien(h.TongTien)</td>
+                <td>@h.TrangThai</td>
+                <td><a class="btn btn-light" href="@Url.Action("Details", "HoaDon", new { id = h.MaHoaDon })">Xem</a></td>
+            </tr>
+        }
+    </table>
+}
+<p><a href="@Url.Action("Index", "SanPham")">&larr; Tiếp tục mua hàng</a></p>

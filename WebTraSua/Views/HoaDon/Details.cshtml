@@ -1,0 +1,22 @@
+﻿@model WebTraSua.Models.HoaDon
+@using WebTraSua.Helpers
+@{ ViewBag.Title = "Hóa đơn #" + Model.MaHoaDon; }
+<h2>Hóa đơn #@Model.MaHoaDon</h2>
+<p>Ngày lập: @Model.NgayLap.ToString("dd/MM/yyyy HH:mm") &nbsp;|&nbsp; Trạng thái: @Model.TrangThai</p>
+<table>
+    <tr><th>Sản phẩm</th><th>Giá tiền</th><th>Số lượng</th><th>Thành tiền</th></tr>
+    @foreach (var ct in Model.ChiTietHoaDons)
+    {
+        <tr>
+            <td>@ct.SanPham.TenSanPham</td>
+            <td>@Fmt.Tien(ct.DonGia)</td>
+            <td>@ct.SoLuong</td>
+            <td>@Fmt.Tien(ct.ThanhTien)</td>
+        </tr>
+    }
+</table>
+<p class="tong"><b>Tổng tiền thanh toán: @Fmt.Tien(Model.TongTien)</b></p>
+<p style="font-size: 20px;"><a class="hover-zoom" href="@Url.Action("Index", "HoaDon")">&larr; Đơn hàng của tôi</a> &nbsp;|&nbsp;
+<p style="font-size: 20px;">
+    <a class="hover-zoom" href="@Url.Action("Index", "SanPham")">Tiếp tục mua hàng</a>
+</p>

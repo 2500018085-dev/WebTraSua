@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Câu hỏi thường gặp";
+}
+
+<div class="container">
+    <h2>Câu hỏi thường gặp</h2>
+
+    <div class="faq">
+        <details>
+            <summary>Làm sao để đặt món?</summary>
+            <p>Bạn đăng nhập, chọn món ở trang thực đơn, bấm vào "Chi tiết" rồi "Cho vào giỏ hàng". Sau đó mở giỏ hàng và bấm "Thanh toán".</p>
+        </details>
+
+        <details>
+            <summary>Tôi chưa có tài khoản thì làm thế nào?</summary>
+            <p>Bạn vào trang đăng nhập và bấm "Đăng ký". Chỉ cần tên đăng nhập, họ tên và mật khẩu (tối thiểu 6 ký tự).</p>
+        </details>
+
+        <details>
+            <summary>Tôi có thể gỡ món khỏi giỏ hàng không?</summary>
+            <p>Được. Trong trang giỏ hàng, mỗi món có nút "Gỡ bỏ". Tổng tiền sẽ tự cập nhật sau khi gỡ.</p>
+        </details>
+
+        <details>
+            <summary>Giá tiền trên hóa đơn có thay đổi không?</summary>
+            <p>Hóa đơn lưu giá tại thời điểm bạn thanh toán, nên nếu quán đổi giá sau đó thì hóa đơn cũ không bị ảnh hưởng.</p>
+        </details>
+
+        <details>
+            <summary>Tôi xem lại hóa đơn ở đâu?</summary>
+            <p>Sau khi thanh toán, hệ thống chuyển bạn sang trang hóa đơn gồm danh sách món, giá từng món và tổng tiền.</p>
+        </details>
+
+        <details>
+            <summary>Tôi cần hỗ trợ thêm thì liên hệ ở đâu?</summary>
+            <p>Bạn vào mục <a href="@Url.Action("Contact", "Home")">Liên hệ</a> để xem thông tin cửa hàng.</p>
+        </details>
+    </div>
+
+    <p style="font-size: 20px;"><a class="hover-zoom" href="@Url.Action("Index", "SanPham")">&larr; Về trang chủ</a></p>
+</div>
